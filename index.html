@@ -1,0 +1,141 @@
+<section id="hub">
+<div class="hub-wrap">
+<a class="glass-btn" href="#tools">
+<span>Healthy Buck Tools</span>
+</a>
+
+<a class="glass-btn" href="#journey">
+<span>Glucose Circulation</span>
+</a>
+
+<a class="glass-btn" href="#modern-health">
+<span>Modern Health</span>
+</a>
+
+<a class="glass-btn kids-btn" href="https://hbkids.carrd.co/" rel="noopener" target="_blank">
+<span>Kids Corner</span>
+</a>
+
+<a class="glass-btn" href="https://healthybuck.substack.com" rel="noopener" target="_blank">
+<span>Newsletter</span>
+</a>
+</div>
+</section>
+
+<style>
+html { scroll-behavior: smooth; }
+
+/* Exact Original Layout Placement */
+.hub-wrap{
+position:absolute; top:25%; left:18%; transform:translateY(-50%);
+display:flex; flex-direction:column; gap:18px; align-items:flex-start;
+max-width:460px; padding:24px 12px; z-index:9999; margin-bottom:80px;
+}
+
+/* Exact Original Glass Button Styling */
+.glass-btn{
+width:100%; min-height:64px; display:flex; align-items:center; justify-content:center;
+padding:14px 20px; border-radius:14px;
+background:linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+backdrop-filter:blur(14px) saturate(160%); -webkit-backdrop-filter:blur(14px) saturate(160%);
+border:1px solid rgba(255,255,255,.24); text-decoration:none; text-align:center;
+box-shadow:0 10px 26px rgba(0,0,0,.20);
+transition:transform .25s ease, box-shadow .25s ease, background-position .8s ease;
+background-image:var(--grad, linear-gradient(135deg,#80e3c2,#67b7ff,#7ea9ff));
+background-size:200% 200%; background-blend-mode:overlay; z-index:1; -webkit-tap-highlight-color:transparent;
+cursor:pointer;
+}
+
+.glass-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 14px 36px rgba(0,0,0,.28);
+background-position:100% 0%;
+}
+
+.glass-btn span{
+font-family:"Segoe UI","Helvetica Neue",sans-serif; font-weight:700; font-size:1.05rem; letter-spacing:.3px;
+background:linear-gradient(90deg,#f9fafb,#dbeafe,#e0f2fe); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+background-clip:text; text-fill-color:transparent;
+}
+
+/* Kids Corner special glass button */
+.kids-btn{
+position:relative;
+overflow:hidden;
+background-image:
+linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.07)),
+linear-gradient(135deg,#ffb3d9,#9edcff,#b8f5c8,#c7b6ff);
+background-size:100% 100%, 220% 220%;
+border:1px solid rgba(255,255,255,.34);
+box-shadow:0 12px 30px rgba(109,88,170,.24);
+}
+
+.kids-btn::before{
+content:"";
+position:absolute;
+inset:-20%;
+background:linear-gradient(
+115deg,
+transparent 18%,
+rgba(255,255,255,.08) 30%,
+rgba(255,255,255,.34) 45%,
+rgba(255,255,255,.10) 58%,
+transparent 72%
+);
+transform:translateX(-120%) rotate(8deg);
+animation:kidsPrism 4.8s ease-in-out infinite;
+pointer-events:none;
+mix-blend-mode:screen;
+}
+
+.kids-btn:hover{
+box-shadow:0 16px 38px rgba(109,88,170,.30);
+background-position:100% 0%, 100% 0%;
+}
+
+.kids-btn span{
+position:relative;
+z-index:1;
+background:linear-gradient(90deg,#fffdfd,#fff7fb,#eefcff,#f7fff9);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+background-clip:text;
+text-fill-color:transparent;
+}
+
+.kids-btn span{
+color:#5b2a86; /* dark purple */
+background:none;
+-webkit-text-fill-color:#5b2a86;
+}
+
+@keyframes kidsPrism{
+0%{transform:translateX(-120%) rotate(8deg); opacity:0;}
+18%{opacity:.85;}
+50%{transform:translateX(120%) rotate(8deg); opacity:.55;}
+100%{transform:translateX(120%) rotate(8deg); opacity:0;}
+}
+
+/* Original Gradient Flow for the buttons */
+.hub-wrap .glass-btn:nth-child(1){ --grad: linear-gradient(135deg,#84e1bc,#60c3e6,#7c9de8); }
+.hub-wrap .glass-btn:nth-child(2){ --grad: linear-gradient(135deg,#6bd0b2,#49b0d7,#6598df); }
+.hub-wrap .glass-btn:nth-child(3){ --grad: linear-gradient(135deg,#5dc4a5,#3da1c8,#5a8bd4); }
+.hub-wrap .glass-btn:nth-child(5){ --grad: linear-gradient(135deg,#4eab90,#328dae,#4f78bd); }
+
+@media(max-width:768px){
+.hub-wrap{ position:static; transform:none; margin:0 auto; }
+}
+</style>
+
+<script>
+(function(){
+function scrollFromHash(){
+const key = (location.hash || '').replace('#','');
+if (!key) return;
+const el = document.getElementById(key);
+if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+window.addEventListener('hashchange', scrollFromHash);
+scrollFromHash();
+})();
+</script>
